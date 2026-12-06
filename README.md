@@ -2,7 +2,7 @@
 
 
 
-An AI-powered analytics application that allows users to ask questions about business data in natural language and receive SQL queries, query results, and automated business insights.
+An AI-powered business analytics application that allows users to explore business data, ask questions in natural language, generate SQL queries, and discover meaningful business insights.
 
 
 
@@ -10,11 +10,15 @@ An AI-powered analytics application that allows users to ask questions about bus
 
 
 
-Ask Your Data combines a local Large Language Model (LLM), FastAPI, DuckDB, and Streamlit to make business data analysis easier.
+\*\*Ask Your Data\*\* is an AI-powered data analytics application built using Python, FastAPI, Streamlit, DuckDB, and Ollama.
 
 
 
-Users can ask questions in plain English instead of writing SQL manually. The application generates SQL, validates it, executes it against the database, and presents the results with business insights.
+It enables users to interact with business data using plain English instead of manually writing SQL queries. The application converts natural language questions into SQL, validates the generated queries, executes them against a DuckDB database, and presents query results and business insights through an interactive dashboard.
+
+
+
+The application also provides business performance metrics, data visualizations, interactive filters, CSV exports, and AI response performance monitoring.
 
 
 
@@ -22,25 +26,77 @@ Users can ask questions in plain English instead of writing SQL manually. The ap
 
 
 
-\- \*\*Natural Language to SQL:\*\* Convert plain-English questions into SQL queries.
+\- \*\*Natural Language to SQL:\*\* Convert plain-English questions into SQL queries using a locally running LLM.
 
-\- \*\*AI-Powered Insights:\*\* Automatically identify highest and lowest values and summarize business performance.
+\- \*\*AI-Powered Business Insights:\*\* Present meaningful observations from query results.
 
-\- \*\*Interactive Dashboard:\*\* View sales, profit, orders, and customer KPIs.
+\- \*\*Interactive Dashboard:\*\* Monitor total sales, total profit, total orders, and total customers.
 
-\- \*\*Data Visualization:\*\* Explore category sales, regional profit, and monthly sales trends.
+\- \*\*Data Visualization:\*\* Explore sales by category, profit by region, and monthly sales trends.
 
-\- \*\*Follow-up Questions:\*\* Ask contextual questions using previous conversation history.
+\- \*\*Conversational Data Analysis:\*\* Ask business questions through the AI assistant and use conversational context for follow-up questions.
 
-\- \*\*Data Filtering:\*\* Filter business data by date and category.
+\- \*\*Data Filtering:\*\* Filter records using date ranges and product categories.
 
-\- \*\*CSV Export:\*\* Download filtered results.
+\- \*\*CSV Export:\*\* Download filtered business data.
 
-\- \*\*SQL Validation:\*\* Validate generated SQL before execution.
+\- \*\*SQL Validation:\*\* Validate generated SQL before executing database queries.
 
-\- \*\*Performance Monitoring:\*\* Track SQL generation, database query, insight generation, and total response time.
+\- \*\*Performance Monitoring:\*\* Track SQL generation, database query execution, insight generation, and total response time.
 
-\- \*\*Local AI Processing:\*\* Use Ollama to run the language model locally.
+\- \*\*Local AI Processing:\*\* Run the language model locally using Ollama.
+
+
+
+\## Dashboard Screenshots
+
+
+
+\### 1. Business Overview
+
+
+
+Displays key business performance indicators, including total sales, profit, orders, and customers.
+
+
+
+\### 2. Category and Regional Performance
+
+
+
+Visualizes sales across product categories and profit across business regions.
+
+
+
+\### 3. Monthly Sales Trend
+
+
+
+Displays monthly sales performance over time to help identify trends and changes.
+
+
+
+\### 4. AI Data Assistant
+
+
+
+Allows users to ask questions in natural language and receive generated SQL and query results.
+
+
+
+\### 5. Business Insights and Query Results
+
+
+
+Displays the analysis summary and the results returned by the database.
+
+
+
+\### 6. SQL Generation and Performance Monitoring
+
+
+
+Shows the generated SQL query and performance details, including SQL generation time, database query time, insight generation time, and total response time.
 
 
 
@@ -54,15 +110,15 @@ Users can ask questions in plain English instead of writing SQL manually. The ap
 
 | Python | Application development |
 
-| Streamlit | Interactive dashboard |
+| Streamlit | Interactive dashboard and user interface |
 
-| FastAPI | Backend API |
+| FastAPI | Backend API development |
 
 | DuckDB | Analytical database |
 
 | Ollama | Local LLM execution |
 
-| Qwen2.5-Coder | Natural language to SQL |
+| Qwen2.5-Coder 7B | Natural language to SQL generation |
 
 | Pandas | Data processing |
 
@@ -70,13 +126,15 @@ Users can ask questions in plain English instead of writing SQL manually. The ap
 
 | Pytest | Automated testing |
 
+| SQL | Data querying and analysis |
+
 
 
 \## Project Architecture
 
 
 
-User Question → Streamlit UI → FastAPI Backend → Ollama LLM → SQL Validation → DuckDB → Business Insights → Streamlit Results
+User Question → Streamlit UI → FastAPI Backend → Ollama LLM → SQL Validation → DuckDB → Query Results and Business Insights → Streamlit UI
 
 
 
@@ -128,7 +186,7 @@ ask-your-data/
 
 
 
-\### 1. Clone the repository
+\### 1. Clone the Repository
 
 
 
@@ -142,7 +200,7 @@ cd ask-your-data
 
 
 
-\### 2. Create a virtual environment
+\### 2. Create a Virtual Environment
 
 
 
@@ -154,7 +212,7 @@ python -m venv venv
 
 
 
-Activate it on Windows:
+Activate the environment on Windows:
 
 
 
@@ -166,7 +224,7 @@ Activate it on Windows:
 
 
 
-\### 3. Install dependencies
+\### 3. Install Dependencies
 
 
 
@@ -182,7 +240,7 @@ pip install -r requirements.txt
 
 
 
-Download Ollama from:
+Download and install Ollama:
 
 
 
@@ -190,19 +248,39 @@ https://ollama.com/
 
 
 
-Pull the required model:
+Pull the required language model:
 
 
 
 ```bash
 
-ollama pull qwen2.5-coder:3b
+ollama pull qwen2.5-coder:7b
 
 ```
 
 
 
-\### 5. Start the FastAPI backend
+Ensure Ollama is running before starting the application.
+
+
+
+\### 5. Prepare the Database
+
+
+
+Make sure the Superstore DuckDB database is available at:
+
+
+
+```text
+
+data/superstore.duckdb
+
+```
+
+
+
+\### 6. Start the FastAPI Backend
 
 
 
@@ -222,7 +300,15 @@ http://127.0.0.1:8000
 
 
 
-\### 6. Start the Streamlit dashboard
+API documentation:
+
+
+
+http://127.0.0.1:8000/docs
+
+
+
+\### 7. Start the Streamlit Dashboard
 
 
 
@@ -246,7 +332,7 @@ http://localhost:8501
 
 
 
-\## Example Questions
+\## Example Business Questions
 
 
 
@@ -264,13 +350,15 @@ Users can ask questions such as:
 
 \- What about its average profit?
 
+\- What are the top five products by total sales?
+
 
 
 \## Automated Testing
 
 
 
-Run the test suite:
+Run the automated test suite using:
 
 
 
@@ -282,7 +370,7 @@ python -m pytest -v
 
 
 
-The project includes tests for SQL generation, API endpoints, and SQL validation.
+The project includes tests for SQL validation and application functionality.
 
 
 
@@ -290,15 +378,17 @@ The project includes tests for SQL generation, API endpoints, and SQL validation
 
 
 
-\- Advanced conversational analytics
+\- Advanced conversational analytics.
 
-\- More business performance metrics
+\- More business performance metrics.
 
-\- Improved query optimization
+\- Improved SQL validation and query optimization.
 
-\- Additional data source integrations
+\- Additional database and data source integrations.
 
-\- Cloud deployment
+\- Enhanced business insight generation.
+
+\- Cloud deployment.
 
 
 
@@ -310,7 +400,9 @@ The project includes tests for SQL generation, API endpoints, and SQL validation
 
 
 
-AI | Python | SQL | Data Analytics | Generative AI
+Data Analytics | Python | SQL | Power BI | Generative AI
 
 
+
+GitHub: https://github.com/Nazma2002
 
